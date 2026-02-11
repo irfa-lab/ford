@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.A TRADERS - Ford Service Booking</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    header {
+      background: #0b3d91;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      margin-top: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: #0b3d91;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 8px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .btn {
+      margin-top: 20px;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #25D366;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1ebe5a;
+    }
+
+    .services {
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      padding: 15px;
+      background: #0b3d91;
+      color: white;
+    }
+
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 26px;
+      }
+      header p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>S.A TRADERS</h1>
+    <p>Ford Vehicle Service Booking | Call: <b>9702347503</b></p>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <h2>Book Your Ford Service</h2>
+      <p>Select your service from the dropdown and book instantly via WhatsApp.</p>
+
+      <label for="service">Select Service:</label>
+      <select id="service">
+        <option value="">-- Select Ford Service --</option>
+        <option value="General Service">General Service</option>
+        <option value="Engine Oil Change">Engine Oil Change</option>
+        <option value="Brake Service">Brake Service</option>
+        <option value="AC Repair & Gas Refill">AC Repair & Gas Refill</option>
+        <option value="Battery Check / Replacement">Battery Check / Replacement</option>
+        <option value="Wheel Alignment & Balancing">Wheel Alignment & Balancing</option>
+        <option value="Clutch Repair">Clutch Repair</option>
+        <option value="Suspension Work">Suspension Work</option>
+        <option value="Car Scanning / Diagnostics">Car Scanning / Diagnostics</option>
+        <option value="Full Body Wash & Detailing">Full Body Wash & Detailing</option>
+      </select>
+
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" placeholder="Enter your name">
+
+      <label for="carModel">Ford Model:</label>
+      <input type="text" id="carModel" placeholder="Example: Ford Endeavour, EcoSport">
+
+      <label for="date">Preferred Date:</label>
+      <input type="date" id="date">
+
+      <button class="btn" onclick="bookWhatsApp()">📲 Book on WhatsApp</button>
+
+      <div class="services">
+        <h3>Why Choose S.A TRADERS?</h3>
+        ✅ Trusted Ford Service Experts <br>
+        ✅ Quick Booking via WhatsApp <br>
+        ✅ Affordable Pricing <br>
+        ✅ Genuine Spare Parts Available <br>
+        ✅ Customer Satisfaction Guaranteed
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 S.A TRADERS | Contact: 9702347503</p>
+  </footer>
+
+  <script>
+    function bookWhatsApp() {
+      let service = document.getElementById("service").value;
+      let name = document.getElementById("name").value;
+      let carModel = document.getElementById("carModel").value;
+      let date = document.getElementById("date").value;
+
+      if (service === "" || name === "" || carModel === "" || date === "") {
+        alert("Please fill all details before booking!");
+        return;
+      }
+
+      let phoneNumber = "919702347503"; // WhatsApp number with country code (India +91)
+
+      let message = `Hello S.A TRADERS,%0A%0AI want to book Ford service.%0A%0A🔹 Name: ${name}%0A🔹 Ford Model: ${carModel}%0A🔹 Service: ${service}%0A🔹 Preferred Date: ${date}%0A%0APlease confirm my booking.`;
+
+      let whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+
+      window.open(whatsappURL, "_blank");
+    }
+  </script>
+
+</body>
+</html>
